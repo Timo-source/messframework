@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net" modified="2026-12-03T07:38:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="versuchsablauf" name="Versuchsablauf">
+    <mxGraphModel dx="1200" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Phasenbalken (y=110, h=70) -->
+        <mxCell id="p0" value="&lt;b&gt;Phase 0&lt;/b&gt;&lt;br&gt;Vorbereitung" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ececec;strokeColor=#555555;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="115" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="&lt;b&gt;Phase 1&lt;/b&gt;&lt;br&gt;Baseline (30 s)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f4ea;strokeColor=#2e7d32;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="155" y="110" width="125" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;Phase 2&lt;/b&gt;&lt;br&gt;Störungsfenster (120 s)&lt;br&gt;mangle/FORWARD DROP mit &lt;i&gt;p&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdecec;strokeColor=#b80000;strokeWidth=1.3;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="110" width="290" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a" value="&lt;b&gt;Phase 3a&lt;/b&gt;&lt;br&gt;Konvergenz&lt;br&gt;(max. 360 s)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#d97706;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="570" y="110" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3b" value="&lt;b&gt;Phase 3b&lt;/b&gt;&lt;br&gt;Nachlauf (90 s)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f0fe;strokeColor=#3b5998;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="110" width="140" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="cd" value="&lt;b&gt;Cooldown&lt;/b&gt;&lt;br&gt;60 s + U(0, 90 s)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="110" width="135" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Zeitachse -->
+        <mxCell id="axis" value="" style="endArrow=classic;html=1;strokeColor=#222222;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35" y="180" as="sourcePoint"/>
+            <mxPoint x="1015" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="axis_lbl" value="&lt;i&gt;t&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="168" width="20" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Obere Zeitstempel -->
+        <mxCell id="lbl_tstart" value="&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;start&lt;/sub&gt;&lt;br&gt;Swap-Zähler Start" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="105" y="45" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_tstart" value="" style="endArrow=none;html=1;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="155" y="110" as="sourcePoint"/>
+            <mxPoint x="155" y="88" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="lbl_tfstart" value="&lt;font color=&quot;#b80000&quot;&gt;&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;fault_start&lt;/sub&gt;&lt;br&gt;iptables an&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="45" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_tfstart" value="" style="endArrow=none;html=1;strokeColor=#b80000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="110" as="sourcePoint"/>
+            <mxPoint x="280" y="88" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="lbl_refresh" value="&lt;font color=&quot;#1d4ed8&quot;&gt;refresh=hard&lt;br&gt;(+3 s, alle 30 s)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="45" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_r1" value="" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="315" y="110" as="sourcePoint"/><mxPoint x="315" y="95" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="tick_r2" value="" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="385" y="110" as="sourcePoint"/><mxPoint x="385" y="88" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="tick_r3" value="" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="455" y="110" as="sourcePoint"/><mxPoint x="455" y="95" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="tick_r4" value="" style="endArrow=none;html=1;strokeColor=#1d4ed8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="525" y="110" as="sourcePoint"/><mxPoint x="525" y="95" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="lbl_tfend" value="&lt;font color=&quot;#b80000&quot;&gt;&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;fault_end&lt;/sub&gt;&lt;br&gt;iptables aus&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="520" y="45" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_tfend" value="" style="endArrow=none;html=1;strokeColor=#b80000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="110" as="sourcePoint"/><mxPoint x="570" y="88" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="lbl_trec" value="&lt;font color=&quot;#15803d&quot;&gt;&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;recovered&lt;/sub&gt;&lt;br&gt;Synced/Healthy&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="665" y="45" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_trec" value="" style="endArrow=none;html=1;strokeColor=#15803d;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="720" y="110" as="sourcePoint"/><mxPoint x="720" y="88" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="lbl_tend" value="&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;end&lt;/sub&gt;&lt;br&gt;Swap-Check = 0" style="text;html=1;align=center;verticalAlign=bottom;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="810" y="45" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="tick_tend" value="" style="endArrow=none;html=1;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="860" y="110" as="sourcePoint"/><mxPoint x="860" y="88" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Drift Marker (+4 s) -->
+        <mxCell id="tick_drift" value="" style="endArrow=none;html=1;strokeColor=#d97706;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="330" y="180" as="sourcePoint"/><mxPoint x="330" y="205" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_drift" value="&lt;font color=&quot;#b45309&quot;&gt;+4 s: Drift&lt;br&gt;experiment=drifted&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="225" y="205" width="150" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- Gestrichelte Hilfslinien für Metriken -->
+        <mxCell id="dash_tdeg" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="345" y="180" as="sourcePoint"/><mxPoint x="345" y="295" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_tdeg" value="&lt;i&gt;t&lt;/i&gt;&lt;sub&gt;degraded&lt;/sub&gt;" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="310" y="295" width="70" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dash_tfend" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#888888;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="180" as="sourcePoint"/><mxPoint x="570" y="245" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="dash_trec" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#888888;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="720" y="180" as="sourcePoint"/><mxPoint x="720" y="295" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- TTR_post-fault -->
+        <mxCell id="arr_ttr" value="&lt;b&gt;&lt;font color=&quot;#b45309&quot;&gt;TTR&lt;sub&gt;post-fault&lt;/sub&gt;&lt;/font&gt;&lt;/b&gt;" style="startArrow=classic;endArrow=classic;html=1;strokeColor=#d97706;strokeWidth=1.4;fontFamily=Arial;fontSize=10;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="230" as="sourcePoint"/><mxPoint x="720" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- T_dwell -->
+        <mxCell id="arr_dwell" value="&lt;b&gt;&lt;font color=&quot;#b80000&quot;&gt;&lt;i&gt;T&lt;/i&gt;&lt;sub&gt;dwell&lt;/sub&gt; = &lt;i&gt;t&lt;/i&gt;&lt;sub&gt;recovered&lt;/sub&gt; − &lt;i&gt;t&lt;/i&gt;&lt;sub&gt;degraded&lt;/sub&gt;&lt;/font&gt;&lt;/b&gt;" style="startArrow=classic;endArrow=classic;html=1;strokeColor=#b80000;strokeWidth=1.4;fontFamily=Arial;fontSize=10;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="345" y="280" as="sourcePoint"/><mxPoint x="720" y="280" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Statuszeile unten -->
+        <mxCell id="foot1" value="Durchgehende 5 s-Abtastung: PromQL + netns-SNMP + kubectl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#aaaaaa;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="380" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="foot2" value="Phase 4: SCP-Export &amp;amp; Plots (&lt;i&gt;N&lt;/i&gt; = 10 Läufe je Stufe)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#aaaaaa;fontFamily=Arial;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="685" y="340" width="310" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

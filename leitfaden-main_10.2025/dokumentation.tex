@@ -35,8 +35,8 @@
 \usepackage{enumitem} % Anpassung von Listen und Aufzählungen.
 \usepackage{tabularx} % Erweiterte Tabellenfunktionen, insbesondere für Spaltenbreiten.
 
-% Literaturverwaltung
-\usepackage[notes,backend=biber,autocite=footnote,ibidtracker=false,dashed=false]{biblatex-chicago} % Für Literaturverzeichnisse nach Chicago-Stil (Notes and Bibliography).
+% Literaturverwaltung (reiner IEEE-Stil: numerische Verweise im Text [1], [2])
+\usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=6,minbibnames=3]{biblatex}
 
 % Zitate
 \usepackage{csquotes} % Korrekte Darstellung von Zitaten, z. B. Anführungszeichen.
@@ -110,6 +110,9 @@
 % Absatzformatierung
 \setlength{\parindent}{0pt}           % Keine Einrückung am Absatzbeginn
 \setlength{\parskip}{6pt}             % 6pt Abstand nach jedem Absatz
+\emergencystretch=1.5em               % Verhindert Overfull-Zeilen bei langen Code-Bezeichnern
+\widowpenalty=10000                   % Verhindert einzelne Zeilen am Seitenanfang (Hurenkinder)
+\clubpenalty=10000                    % Verhindert einzelne Zeilen am Seitenende (Schusterjungen)
 
 % Anpassung \listoffigures
 \renewcommand{\cftloftitlefont}{\normalsize\bfseries}
@@ -125,6 +128,7 @@
 \renewcommand{\cfttoctitlefont}{\normalsize\bfseries}
 \renewcommand{\cftbeforetoctitleskip}{10pt}
 \renewcommand{\cftaftertoctitleskip}{10pt}
+\setlength{\cftbeforechapskip}{4pt}
 
 % Füge Punkte für Kapitel im Inhaltsverzeichnis hinzu
 \renewcommand{\cftchapaftersnum}{.}
@@ -163,30 +167,26 @@
 % Blocksatz für Fließtext
 \justifying
 
-% Bibliographie-Einstellungen für Chicago-Stil
-\DeclareNameAlias{sortname}{family-given}
-\DefineBibliographyStrings{german}{andothers = {{et\,al\adddot}},}
+% Bibliographie-Einstellungen für IEEE-Stil
+\DefineBibliographyStrings{german}{
+  andothers = {{et\,al\adddot}},
+  urlseen = {Zugegriffen:},
+}
 
 % Benutzerdefinierte Zitatbefehle
 \newcommand{\customcite}[2][]{%
   \ifblank{#1}{%
-    \autocite{#2}%
+    \cite{#2}%
   }{%
-    \autocite[#1]{#2}%
+    \cite[#1]{#2}%
   }%
 }
 
-% Fix lange URLs
-\newcommand*\oldurlbreaks{}
-\let\oldurlbreaks=\UrlBreaks
-\renewcommand{\UrlBreaks}{\oldurlbreaks
-  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v
-  %\do\w%
-  \do\x\do\y\do\z
-  \do?\do&\do_
-  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9
-  \do:\do/
-  }
+% Fix lange URLs (saubere Umbrüche ohne isolierten Schlusspunkt und ohne Bruch nach https:)
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{8000}
+\def\UrlBreaks{\do\/\do-\do_\do?\do&\do=\do.}
 \urlstyle{same}
 
 % lstlisting Einstellungen 
@@ -284,8 +284,8 @@
 % Setze PDF-Metadaten
 \hypersetup{
   pdftitle={Empirische Untersuchung der Resilienz und Konvergenzlatenz deklarativer GitOps-Control-Planes unter transienten Netzwerkstörungen},
-  pdfauthor={Mustermensch},
-  pdfsubject={Bachelor-Thesis Informatik (B.Sc.)},
+  pdfauthor={Timo Zimmermann},
+  pdfsubject={Bachelor-Projekt Informatik (B.Sc.)},
 }
 
 \begin{document}
@@ -401,14 +401,14 @@
     %\input{anhaenge/anhang}
 
     % Eigenständigkeitserklärung
-    \newpage
-    \markboth{Eigenständigkeitserklärung}{}
-    \input{zusatz/eigenstaendigkeitserklaerung}
+    %\newpage
+    %\markboth{Eigenständigkeitserklärung}{}
+    %\input{zusatz/eigenstaendigkeitserklaerung}
     
     % Lebenslauf (nur für Abschlussarbeiten)
-    \newpage
-    \markboth{Lebenslauf}{}
-    \input{zusatz/lebenslauf}
+    %\newpage
+    %\markboth{Lebenslauf}{}
+    %\input{zusatz/lebenslauf}
 
 \end{onehalfspace}
 \end{document}

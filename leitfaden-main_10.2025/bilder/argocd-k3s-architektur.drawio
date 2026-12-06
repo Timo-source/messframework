@@ -1,0 +1,63 @@
+<mxfile host="65bd71144e">
+    <diagram id="argocd-k3s-architektur" name="ArgoCD-K3s-Architektur">
+        <mxGraphModel dx="672" dy="569" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="540" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="github" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fillColor=#f5f0ff;strokeColor=#6d28d9;strokeWidth=1.4;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;&lt;font color=&quot;#5b21b6&quot;&gt;Externes Git-Repository&lt;/font&gt;&lt;/b&gt;&lt;br&gt;(GitHub)&lt;br&gt;&lt;br&gt;gitops-workloads/base&lt;br&gt;(Soll-Zustand / SSOT)&lt;br&gt;&lt;br&gt;HTTPS (TCP/443)" vertex="1">
+                    <mxGeometry height="140" width="180" y="162.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="k3s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=6;fillColor=#f4fbf9;strokeColor=#006666;strokeWidth=1.4;fontColor=#005555;fontFamily=Arial;fontSize=12;container=1;collapsible=0;" value="&lt;b&gt;K3s Single-Node Cluster (v1.37.2+k3s1 auf Ubuntu 24.04)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="440" width="770" x="310" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="nsargo" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=6;fillColor=#eaf0fb;strokeColor=#3b5998;strokeWidth=1.2;fontColor=#1e3a6e;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;ArgoCD Control Plane (Namespace argocd)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="380" width="440" x="20" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b80000;strokeWidth=1.5;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-repo-server&lt;/b&gt; (Limit: 384Mi)&lt;br&gt;Git-Abruf (ls-remote / fetch)" vertex="1">
+                    <mxGeometry height="65" width="215" x="20" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="redis" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-redis&lt;/b&gt;&lt;br&gt;(Limit: 128Mi)&lt;br&gt;Manifest- &amp;amp; Status-Cache" vertex="1">
+                    <mxGeometry height="65" width="135" x="285" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b5998;strokeWidth=1.5;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-application-controller&lt;/b&gt; (Limit: 512Mi)&lt;br&gt;Reconciliation-Schleife (Observe – Diff – Act, selfHeal)&lt;br&gt;Polling: 120 s + 0–60 s Jitter" vertex="1">
+                    <mxGeometry height="70" width="400" x="20" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="server" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#888888;dashed=1;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-server&lt;/b&gt; (Limit: 256Mi) – Web-UI / API" vertex="1">
+                    <mxGeometry height="45" width="400" x="20" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ctrl_repo" edge="1" parent="nsargo" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3b5998;strokeWidth=1.4;startArrow=classic;endArrow=classic;fontFamily=Arial;fontSize=9;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="repo" value="Soll-Manifeste">
+                    <mxGeometry relative="1" x="-0.0123" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_repo_redis" edge="1" parent="nsargo" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.1;startArrow=classic;endArrow=classic;fontFamily=Arial;fontSize=9;" target="redis" value="Cache">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ctrl_redis" edge="1" parent="nsargo" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.1;startArrow=classic;endArrow=classic;fontFamily=Arial;fontSize=9;" target="redis" value="Cache">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="apiserver" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006666;strokeWidth=1.4;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;K3s Control Plane&lt;/b&gt;&lt;br&gt;kube-apiserver (:6443)" vertex="1">
+                    <mxGeometry height="80" width="195" x="550" y="265" as="geometry"/>
+                </mxCell>
+                <mxCell id="nswork" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=6;fillColor=#edf7ed;strokeColor=#2e7d32;strokeWidth=1.3;fontColor=#1b5e20;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;Data Plane (Namespace workloads)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="165" width="215" x="530" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="app" parent="nswork" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;baseline-workload-app&lt;/b&gt;&lt;br&gt;nginx:1.30.7-alpine&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;Bleibt bei Git-Ausfall Healthy&lt;br&gt;(statische Resilienz)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="110" width="185" x="15" y="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ctrl_api" edge="1" parent="k3s" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#006666;strokeWidth=1.4;startArrow=classic;endArrow=classic;fontFamily=Arial;fontSize=9;" target="apiserver" value="Observe &amp;amp;&lt;br&gt;Auto-Sync&lt;br&gt;(:6443)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_api_app" edge="1" parent="k3s" source="apiserver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2e7d32;strokeWidth=1.4;endArrow=classic;fontFamily=Arial;fontSize=9;" target="nswork" value="Deployment /&lt;br&gt;Pod-Abgleich">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_repo_git" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b80000;strokeWidth=1.8;dashed=1;startArrow=classic;endArrow=classic;fontFamily=Arial;fontSize=9;" target="github" value="&lt;font color=&quot;#b80000&quot;&gt;&lt;b&gt;HTTPS (TCP/443)&lt;/b&gt;&lt;br&gt;(WAN-Störstrecke)&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#444444;" value="Hinweis: Bei Verlust der roten WAN-Strecke (TCP/443) meldet der Controller ComparisonError (Sync = Unknown), während kube-apiserver und Data Plane lokal ungestört weiterlaufen." vertex="1">
+                    <mxGeometry height="30" width="1050" x="30" y="485" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,0 +1,118 @@
+<mxfile host="65bd71144e">
+    <diagram id="cloud-architektur" name="Cloud-Architektur">
+        <mxGraphModel dx="713" dy="551" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="660" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;Laptop&lt;/b&gt;&lt;br&gt;&lt;br&gt;terraform apply&lt;br&gt;run-sweep.py&lt;br&gt;run-experiment.py&lt;br&gt;plot-results.py&lt;br&gt;&lt;br&gt;CSV-/JSON-Download" vertex="1">
+                    <mxGeometry height="170" width="170" x="60" y="355" as="geometry"/>
+                </mxCell>
+                <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#f2f6fc;strokeColor=#3b5998;fontColor=#1e3a6e;fontFamily=Arial;fontSize=12;container=1;collapsible=0;" value="&lt;b&gt;AWS VPC 10.0.0.0/16 – Subnetz 10.0.1.0/24&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="550" width="580" x="280" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec2" parent="vpc" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;EC2 c7i-flex.large (2 vCPU, 4 GiB RAM, Ubuntu 24.04)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="510" width="550" x="15" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="k3s" parent="ec2" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#f2fbf9;strokeColor=#006666;fontColor=#005555;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;K3s Single-Node (ohne Traefik/Metrics)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="287.8217821782178" width="520" x="15" y="28.277227722772277" as="geometry"/>
+                </mxCell>
+                <mxCell id="nsargo" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#eaf0fb;strokeColor=#3b5998;fontColor=#2a4378;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;Namespace argocd&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="247.42574257425744" width="250" x="12" y="28.277227722772277" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-application-controller&lt;/b&gt;&lt;br&gt;Limit: 512Mi" vertex="1">
+                    <mxGeometry height="55.54455445544554" width="226" x="12" y="30.2970297029703" as="geometry"/>
+                </mxCell>
+                <mxCell id="srv" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-server&lt;/b&gt; (Limit: 256Mi)&lt;br&gt;&lt;b&gt;argocd-redis&lt;/b&gt; (Limit: 128Mi)" vertex="1">
+                    <mxGeometry height="55.54455445544554" width="226" x="12" y="100.99009900990099" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo" parent="nsargo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b80000;strokeWidth=1.5;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;argocd-repo-server&lt;/b&gt;&lt;br&gt;Limit: 384Mi · Git / Kustomize" vertex="1">
+                    <mxGeometry height="58.57425742574257" width="226" x="12" y="171.68316831683168" as="geometry"/>
+                </mxCell>
+                <mxCell id="gLmeC15cFilBqh5kAhHM-1" edge="1" parent="nsargo" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b80000;strokeWidth=1.6;dashed=1;startArrow=open;startFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="repo" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-24" y="58"/>
+                            <mxPoint x="-24" y="201"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="gLmeC15cFilBqh5kAhHM-2" connectable="0" parent="gLmeC15cFilBqh5kAhHM-1" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=9;fontColor=#b80000;labelBackgroundColor=#f2f6fc;" value="ComparisonError" vertex="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="6" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="nswork" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#edf7ed;strokeColor=#2e7d32;fontColor=#1b5e20;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;Namespace workloads&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="95.94059405940594" width="193" x="315" y="28.277227722772277" as="geometry"/>
+                </mxCell>
+                <mxCell id="app" parent="nswork" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;baseline-workload-app&lt;/b&gt;&lt;br&gt;nginx:1.30.7-alpine" vertex="1">
+                    <mxGeometry height="52.51485148514851" width="169" x="12" y="30.2970297029703" as="geometry"/>
+                </mxCell>
+                <mxCell id="nsmon" parent="k3s" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=5;fillColor=#fff5e6;strokeColor=#d97706;fontColor=#b45309;fontFamily=Arial;fontSize=11;container=1;collapsible=0;" value="&lt;b&gt;Namespace monitoring&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="139.36633663366337" width="193" x="315" y="136.33663366336634" as="geometry"/>
+                </mxCell>
+                <mxCell id="prom" parent="nsmon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;prometheus-server&lt;/b&gt;&lt;br&gt;Limit: 384Mi" vertex="1">
+                    <mxGeometry height="46.45544554455446" width="169" x="12" y="28.277227722772277" as="geometry"/>
+                </mxCell>
+                <mxCell id="exp" parent="nsmon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;node-exporter&lt;/b&gt; &amp;amp;&lt;br&gt;&lt;b&gt;kube-state-metrics&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="44.43564356435644" width="169" x="12" y="82.81188118811882" as="geometry"/>
+                </mxCell>
+                <mxCell id="runner" parent="ec2" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;On-Node-Steuerung&lt;/b&gt;&lt;br&gt;&lt;br&gt;node-runner.py (5 s-Takt)&lt;br&gt;PromQL-API &amp;amp; kubectl&lt;br&gt;startet inject-iptables.sh" vertex="1">
+                    <mxGeometry height="121.1881188118812" width="225" x="15" y="333.26732673267327" as="geometry"/>
+                </mxCell>
+                <mxCell id="kernel" parent="ec2" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fillColor=#fdecec;strokeColor=#b80000;strokeWidth=1.5;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;&lt;font color=&quot;#b80000&quot;&gt;Linux-Kernel&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;iptables mangle/FORWARD DROP&lt;br&gt;mit &lt;i&gt;p&lt;/i&gt; ∈ [0, 1]" vertex="1">
+                    <mxGeometry height="76.73" width="225" x="310" y="355.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="github" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fillColor=#f5f0ff;strokeColor=#6d28d9;fontFamily=Arial;fontSize=10;" value="&lt;b&gt;&lt;font color=&quot;#5b21b6&quot;&gt;GitHub&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Externes&lt;br&gt;Git-Repository&lt;br&gt;&lt;br&gt;gitops-workloads" vertex="1">
+                    <mxGeometry height="150" width="150" x="910" y="368.86" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_client_runner" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=9;" target="runner" value="SSH/SCP&lt;br&gt;(:22, /24)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ctrl_app" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=9;labelBackgroundColor=#f2fbf9;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="app" value="via&lt;br&gt;kube-apiserver">
+                    <mxGeometry relative="1" y="10" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="605" y="122"/>
+                            <mxPoint x="605" y="135"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_prom_ctrl" edge="1" parent="1" source="prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.1;fontFamily=Arial;fontSize=9;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="ctrl" value="5 s">
+                    <mxGeometry relative="1" x="0.1056" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="590" y="264"/>
+                            <mxPoint x="590" y="150"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_prom_repo" edge="1" parent="1" source="prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.1;fontFamily=Arial;fontSize=9;" target="repo" value="5 s">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="590" y="264"/>
+                            <mxPoint x="590" y="305"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_runner_kernel" edge="1" parent="1" source="runner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=9;" target="kernel" value="inject /&lt;br&gt;cleanup">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_repo_kernel" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b80000;strokeWidth=1.8;dashed=1;" target="kernel" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="620" y="305"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_kernel_github" edge="1" parent="1" source="kernel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b80000;strokeWidth=1.8;dashed=1;fontFamily=Arial;fontSize=9;" target="github" value="&lt;font color=&quot;#b80000&quot;&gt;&lt;b&gt;TCP/443&lt;/b&gt;&lt;br&gt;Drop &lt;i&gt;p&lt;/i&gt;&lt;/font&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#444444;" value="─── Ungestörte Steuer-, API- und Monitoring-Pfade (:22, :6443, :8082, :8084, :30090)" vertex="1">
+                    <mxGeometry height="25" width="520" x="60" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#b80000;" value="- - - Isolierter Störungspfad (Blast Radius: TCP/443)" vertex="1">
+                    <mxGeometry height="25" width="380" x="620" y="590" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

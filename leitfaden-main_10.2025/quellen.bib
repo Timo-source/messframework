@@ -9,16 +9,6 @@
   doi          = {10.1145/2898442.2898444}
 }
 
-@book{burns_kubernetes_2022,
-  author    = {Burns, Brendan and Beda, Joe and Hightower, Kelsey and Evenson, Lachlan},
-  title     = {Kubernetes: Up and Running},
-  subtitle  = {Dive into the Future of Infrastructure},
-  edition   = {3},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2022}
-}
-
 @article{beetz_gitops_2022,
   author       = {Beetz, Florian and Harrer, Simon},
   title        = {{GitOps}: The Evolution of {DevOps}?},
@@ -37,7 +27,7 @@
   organization = {Cloud Native Computing Foundation (CNCF)},
   year         = {2021},
   url          = {https://opengitops.dev/},
-  urldate      = {2026-11-05}
+  urldate      = {2026-10-05}
 }
 
 @online{k3s_architecture_2026,
@@ -46,21 +36,21 @@
   organization = {Rancher / SUSE},
   year         = {2026},
   url          = {https://docs.k3s.io/architecture},
-  urldate      = {2026-11-05}
+  urldate      = {2026-10-05}
 }
 
 @inproceedings{boehm_k3s_2021,
   author    = {B{\"o}hm, Sebastian and Wirtz, Guido},
   title     = {Profiling Lightweight Container Platforms: {MicroK8s} and {K3s} in Comparison to {Kubernetes}},
-  booktitle = {Proceedings of the 13th Central European Workshop on Services and their Composition (ZEUS)},
+  booktitle = {Proceedings of the 13th European Workshop on Services and their Composition (ZEUS 2021)},
   series    = {CEUR Workshop Proceedings},
   volume    = {2839},
   publisher = {CEUR-WS.org},
   location  = {Bamberg, Germany},
   year      = {2021},
   pages     = {65--73},
-  url       = {https://ceur-ws.org/Vol-2839/paper8.pdf},
-  urldate   = {2026-11-24}
+  url       = {https://ceur-ws.org/Vol-2839/paper11.pdf},
+  urldate   = {2026-10-08}
 }
 
 @inproceedings{koziolek_k3s_2023,
@@ -95,29 +85,6 @@
   doi       = {10.1109/CSCN67557.2025.11230760}
 }
 
-@inproceedings{sun_sieve_2022,
-  author    = {Sun, Xudong and Luo, Wenqing and Gu, Jiawei Tyler and Ganesan, Aishwarya and Alagappan, Ramnatthan and Gasch, Michael and Suresh, Lalith and Xu, Tianyin},
-  title     = {Automatic Reliability Testing for Cluster Management Controllers},
-  booktitle = {Proceedings of the 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
-  publisher = {USENIX Association},
-  location  = {Carlsbad, CA},
-  year      = {2022},
-  pages     = {143--159},
-  url       = {https://www.usenix.org/conference/osdi22/presentation/sun},
-  urldate   = {2026-11-24}
-}
-
-@inproceedings{gu_acto_2023,
-  author    = {Gu, Jiawei Tyler and Sun, Xudong and Zhang, Wentao and Jiang, Yuxuan and Wang, Chen and Vaziri, Mandana and Legunsen, Owolabi and Xu, Tianyin},
-  title     = {Acto: Automatic End-to-End Testing for Operation Correctness of Cloud System Management},
-  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
-  publisher = {ACM},
-  location  = {Koblenz, Germany},
-  year      = {2023},
-  pages     = {96--112},
-  doi       = {10.1145/3600006.3613161}
-}
-
 @article{basiri_chaos_2016,
   author       = {Basiri, Ali and Behnam, Niosha and de Rooij, Ruud and Hochstein, Lorin and Kosewski, Luke and Reynolds, Justin and Rosenthal, Casey},
   title        = {Chaos Engineering},
@@ -129,23 +96,25 @@
   doi          = {10.1109/MS.2016.60}
 }
 
-@book{beyer_sre_2016,
-  editor    = {Beyer, Betsy and Jones, Chris and Petoff, Jennifer and Murphy, Niall Richard},
-  title     = {Site Reliability Engineering},
-  subtitle  = {How {Google} Runs Production Systems},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2016}
+@article{avizienis_dependable_2004,
+  author       = {Avizienis, Algirdas and Laprie, Jean-Claude and Randell, Brian and Landwehr, Carl},
+  title        = {Basic Concepts and Taxonomy of Dependable and Secure Computing},
+  journaltitle = {IEEE Transactions on Dependable and Secure Computing},
+  volume       = {1},
+  number       = {1},
+  pages        = {11--33},
+  year         = {2004},
+  doi          = {10.1109/TDSC.2004.2}
 }
 
-@book{nygard_release_2018,
-  author    = {Nygard, Michael T.},
-  title     = {Release It!},
-  subtitle  = {Design and Deploy Production-Ready Software},
-  edition   = {2},
-  publisher = {Pragmatic Bookshelf},
-  location  = {Raleigh, NC},
-  year      = {2018}
+@report{eddy_rfc9293_2022,
+  author      = {Eddy, Wesley},
+  title       = {Transmission Control Protocol ({TCP})},
+  type        = {RFC},
+  number      = {9293},
+  institution = {Internet Engineering Task Force (IETF)},
+  year        = {2022},
+  doi         = {10.17487/RFC9293}
 }
 
 @online{argocd_architecture_2026,
@@ -172,7 +141,7 @@
   organization = {Cloud Native Computing Foundation (CNCF)},
   year         = {2026},
   url          = {https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/},
-  urldate      = {2026-11-24}
+  urldate      = {2026-10-12}
 }
 
 @online{argocd_metrics_2026,
@@ -200,67 +169,6 @@
   year         = {2026},
   url          = {https://github.com/prometheus-community/helm-charts},
   urldate      = {2026-11-24}
-}
-
-@book{gregg_systems_2020,
-  author    = {Gregg, Brendan},
-  title     = {Systems Performance},
-  subtitle  = {Enterprise and the Cloud},
-  edition   = {2},
-  publisher = {Addison-Wesley Professional},
-  location  = {Boston, MA},
-  year      = {2020}
-}
-
-@book{morris_iac_2020,
-  author    = {Morris, Kief},
-  title     = {Infrastructure as Code},
-  subtitle  = {Dynamic Systems for the Cloud Age},
-  edition   = {2},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2020}
-}
-
-@inproceedings{lim_control_2009,
-  author    = {Lim, Harold C. and Babu, Shivnath and Chase, Jeffrey S. and Parekh, Sujay S.},
-  title     = {Automated Control in Cloud Computing: Challenges and Opportunities},
-  booktitle = {Proceedings of the 1st Workshop on Automated Control for Datacenters and Clouds (ACDC)},
-  publisher = {ACM},
-  location  = {Barcelona, Spain},
-  year      = {2009},
-  pages     = {13--18},
-  doi       = {10.1145/1555271.1555275}
-}
-
-@book{dobies_operators_2020,
-  author    = {Dobies, Jason and Wood, Joshua},
-  title     = {Kubernetes Operators},
-  subtitle  = {Automating the Container Orchestration Platform},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2020}
-}
-
-@article{avizienis_dependable_2004,
-  author       = {Avizienis, Algirdas and Laprie, Jean-Claude and Randell, Brian and Landwehr, Carl},
-  title        = {Basic Concepts and Taxonomy of Dependable and Secure Computing},
-  journaltitle = {IEEE Transactions on Dependable and Secure Computing},
-  volume       = {1},
-  number       = {1},
-  pages        = {11--33},
-  year         = {2004},
-  doi          = {10.1109/TDSC.2004.2}
-}
-
-@report{eddy_rfc9293_2022,
-  author      = {Eddy, Wesley},
-  title       = {Transmission Control Protocol ({TCP})},
-  type        = {RFC},
-  number      = {9293},
-  institution = {Internet Engineering Task Force (IETF)},
-  year        = {2022},
-  doi         = {10.17487/RFC9293}
 }
 
 @online{iptables_man_2026,
@@ -308,13 +216,22 @@
   urldate      = {2026-11-24}
 }
 
-@online{kernel_vmstat_2026,
+@online{kernel_sysctl_vm_2026,
   author       = {{The Kernel Development Community}},
-  title        = {Documentation for /proc/sys/vm/ and /proc/vmstat},
+  title        = {Documentation for /proc/sys/vm/},
   organization = {The Linux Kernel Documentation},
   year         = {2026},
   url          = {https://docs.kernel.org/admin-guide/sysctl/vm.html},
-  urldate      = {2026-11-05}
+  urldate      = {2026-10-15}
+}
+
+@online{proc_vmstat_man_2026,
+  author       = {{Linux man-pages project}},
+  title        = {proc\_vmstat(5) -- Virtual memory statistics},
+  organization = {man7.org},
+  year         = {2026},
+  url          = {https://man7.org/linux/man-pages/man5/proc_vmstat.5.html},
+  urldate      = {2026-10-15}
 }
 
 @online{kubernetes_kustomize_2026,
@@ -324,16 +241,6 @@
   year         = {2026},
   url          = {https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/},
   urldate      = {2026-11-05}
-}
-
-@book{brikman_terraform_2022,
-  author    = {Brikman, Yevgeniy},
-  title     = {Terraform: Up and Running},
-  subtitle  = {Writing Infrastructure as Code},
-  edition   = {3},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2022}
 }
 
 @online{aws_userdata_2026,
@@ -347,29 +254,20 @@
 
 @online{aws_imds_2026,
   author       = {{Amazon Web Services}},
-  title        = {Amazon {EC2} User Guide: Configure the Instance Metadata Service ({IMDS})},
+  title        = {Amazon {EC2} User Guide: Use the Instance Metadata Service to access instance metadata},
   organization = {Amazon Web Services, Inc.},
   year         = {2026},
   url          = {https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html},
-  urldate      = {2026-11-24}
+  urldate      = {2026-12-05}
 }
 
 @online{cloudinit_docs_2026,
   author       = {{Canonical Ltd.}},
-  title        = {cloud-init Documentation: User-Data Formats and Modules},
+  title        = {cloud-init Documentation: User-data formats},
   organization = {Canonical / Ubuntu},
   year         = {2026},
-  url          = {https://cloudinit.readthedocs.io/en/latest/},
-  urldate      = {2026-11-05}
-}
-
-@book{brazil_prometheus_2018,
-  author    = {Brazil, Brian},
-  title     = {Prometheus: Up \& Running},
-  subtitle  = {Infrastructure and Application Performance Monitoring},
-  publisher = {O'Reilly Media},
-  location  = {Sebastopol, CA},
-  year      = {2018}
+  url          = {https://docs.cloud-init.io/en/latest/explanation/format/index.html},
+  urldate      = {2026-12-05}
 }
 
 @online{prometheus_histograms_2026,
@@ -381,10 +279,40 @@
   urldate      = {2026-11-24}
 }
 
-@online{messframework_repo_2026,
-  author       = {{Infra-Chaos-Lab}},
-  title        = {Automatisierte Messumgebung und Skripte ({GitHub}-Repository, Commit {5e4a369})},
+@article{papadopoulos_cloud_2021,
+  author       = {Papadopoulos, Alessandro V. and Versluis, Laurens and Bauer, Andr{\'e} and Herbst, Nikolas and von Kistowski, J{\'o}akim and Ali-Eldin, Ahmed and Abad, Cristina and Amaral, J. Nelson and T{\r{u}}ma, Petr and Iosup, Alexandru},
+  title        = {Methodological Principles for Reproducible Performance Evaluation in Cloud Computing},
+  journaltitle = {IEEE Transactions on Software Engineering},
+  volume       = {47},
+  number       = {8},
+  pages        = {1528--1543},
+  year         = {2021},
+  doi          = {10.1109/TSE.2019.2927908}
+}
+
+@online{linux_netfilter_h_2026,
+  author       = {{The Linux Kernel Organization}},
+  title        = {Linux Kernel Source ({v7.0}): {include/uapi/linux/netfilter\_ipv4.h} ({nf\_ip\_hook\_priorities})},
+  organization = {GitHub / torvalds/linux},
   year         = {2026},
-  url          = {https://github.com/Timo-source/messframework/tree/5e4a369},
-  urldate      = {2026-11-25}
+  url          = {https://github.com/torvalds/linux/blob/v7.0/include/uapi/linux/netfilter_ipv4.h},
+  urldate      = {2026-11-26}
+}
+
+@online{k3s_networking_2026,
+  author       = {{K3s Project}},
+  title        = {{K3s} Documentation: Networking Services (Embedded Network Policy Controller)},
+  organization = {Rancher / SUSE},
+  year         = {2026},
+  url          = {https://docs.k3s.io/networking/networking-services},
+  urldate      = {2026-11-26}
+}
+
+@online{argocd_metrics_src_2026,
+  author       = {{Argo Project}},
+  title        = {{Argo CD} Source Code ({v3.6.2}): Application Controller Metrics ({controller/metrics/metrics.go})},
+  organization = {GitHub / argoproj/argo-cd},
+  year         = {2026},
+  url          = {https://github.com/argoproj/argo-cd/blob/v3.6.2/controller/metrics/metrics.go},
+  urldate      = {2026-11-26}
 }
